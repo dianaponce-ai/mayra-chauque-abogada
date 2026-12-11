@@ -69,28 +69,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Preguntas específicas por tema
   const PREGUNTAS = {
-    art: {
-      titulo: 'Sobre el accidente de trabajo',
+    sucesion: {
+      titulo: 'Sobre la sucesión',
       campos: [
-        { name: 'art_aseguradora', label: '¿Cuál es tu ART?', type: 'text' },
-        { name: 'art_lesion', label: '¿Qué lesión tuviste?', type: 'text' },
-        { name: 'art_denuncia', label: '¿Se hizo la denuncia a la ART?', type: 'select', options: ['Sí', 'No', 'No sé'] },
-        { name: 'art_alta', label: '¿Ya te dieron el alta?', type: 'select', options: ['Sí', 'No', 'Todavía en tratamiento'] }
+        { name: 'suc_vinculo', label: '¿Qué vínculo tenías con la persona fallecida?', type: 'select', options: ['Padre / madre', 'Cónyuge o pareja', 'Hermano/a', 'Abuelo/a', 'Otro'] },
+        { name: 'suc_fecha', label: '¿Hace cuánto falleció?', type: 'select', options: ['Menos de 1 año', 'Entre 1 y 5 años', 'Más de 5 años'] },
+        { name: 'suc_bienes', label: '¿Qué bienes hay?', type: 'select', options: ['Inmueble', 'Inmueble y otros bienes', 'Auto', 'Cuentas bancarias', 'No sé'] },
+        { name: 'suc_ubicacion', label: '¿Dónde están los inmuebles?', type: 'select', options: ['CABA', 'Provincia de Buenos Aires', 'Otra provincia', 'No hay inmuebles'] },
+        { name: 'suc_acuerdo', label: '¿Hay acuerdo entre los herederos?', type: 'select', options: ['Sí', 'No', 'En parte', 'Soy único/a heredero/a'] }
       ]
     },
-    transito: {
-      titulo: 'Sobre el accidente de tránsito',
+    civil: {
+      titulo: 'Sobre el inmueble o el conflicto',
       campos: [
-        { name: 'tr_fecha', label: '¿Cuándo fue el accidente?', type: 'text', placeholder: 'Fecha aproximada' },
-        { name: 'tr_rol', label: '¿Cómo ibas?', type: 'select', options: ['Conduciendo auto', 'En moto', 'En bicicleta', 'Como peatón', 'Como acompañante', 'En transporte público'] },
-        { name: 'tr_lesiones', label: '¿Tuviste lesiones?', type: 'select', options: ['Sí', 'No, solo daños materiales'] },
-        { name: 'tr_denuncia', label: '¿Hiciste la denuncia policial o al seguro?', type: 'select', options: ['Sí', 'No', 'No sé'] }
+        { name: 'civ_tipo', label: '¿De qué se trata?', type: 'select', options: ['Conflicto sobre un inmueble', 'Condominio / copropiedad', 'Alquiler', 'Contrato', 'Deuda o reclamo de dinero', 'Otro'] },
+        { name: 'civ_ubicacion', label: '¿Dónde está el inmueble (si aplica)?', type: 'select', options: ['CABA', 'Provincia de Buenos Aires', 'Otra provincia', 'No aplica'] },
+        { name: 'civ_docs', label: '¿Tenés documentación (escritura, contrato)?', type: 'select', options: ['Sí', 'No', 'Parcial'] }
       ]
     },
-    despido: {
+    laboral: {
       titulo: 'Sobre tu situación laboral',
       campos: [
-        { name: 'lab_situacion', label: '¿Qué pasó?', type: 'select', options: ['Me despidieron', 'Trabajo no registrado / en negro', 'Me deben sueldos o diferencias', 'Otro'] },
+        { name: 'lab_situacion', label: '¿Qué pasó?', type: 'select', options: ['Me despidieron', 'Accidente de trabajo / ART', 'Enfermedad laboral', 'Trabajo no registrado', 'Me deben sueldos o diferencias', 'Otro'] },
         { name: 'lab_antiguedad', label: '¿Cuánto tiempo trabajaste ahí?', type: 'text' },
         { name: 'lab_registrado', label: '¿Estabas registrado/a?', type: 'select', options: ['Sí', 'No', 'Parcialmente'] }
       ]
@@ -103,35 +103,18 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: 'div_bienes', label: '¿Hay bienes para dividir?', type: 'select', options: ['Sí', 'No', 'No sé'] }
       ]
     },
-    alimentos: {
-      titulo: 'Sobre la cuota alimentaria',
+    familia: {
+      titulo: 'Sobre el tema de familia',
       campos: [
-        { name: 'al_hijos', label: '¿Cuántos hijos y de qué edades?', type: 'text' },
-        { name: 'al_situacion', label: '¿Qué necesitás?', type: 'select', options: ['Fijar una cuota', 'Aumentar la cuota', 'Reclamar cuotas atrasadas', 'Bajar la cuota que pago'] },
-        { name: 'al_trabajo', label: '¿El otro progenitor trabaja registrado?', type: 'select', options: ['Sí', 'No', 'No sé'] }
+        { name: 'fam_tema', label: '¿Qué necesitás?', type: 'select', options: ['Fijar o aumentar cuota alimentaria', 'Reclamar cuotas atrasadas', 'Régimen de comunicación', 'Cuidado personal de hijos', 'Unión convivencial', 'Otro'] },
+        { name: 'fam_hijos', label: '¿Cuántos hijos y de qué edades?', type: 'text' }
       ]
     },
-    comunicacion: {
-      titulo: 'Sobre el régimen de comunicación',
+    previsional: {
+      titulo: 'Sobre el trámite previsional',
       campos: [
-        { name: 'rc_hijos', label: '¿Cuántos hijos y de qué edades?', type: 'text' },
-        { name: 'rc_situacion', label: '¿Cuál es la situación actual?', type: 'select', options: ['No me deja ver a mis hijos', 'Queremos acordar un régimen', 'Hay incumplimientos', 'Quiero mudarme con mis hijos'] }
-      ]
-    },
-    adopcion: {
-      titulo: 'Sobre la adopción por integración',
-      campos: [
-        { name: 'ad_edad', label: '¿Qué edad tiene la niña/el niño?', type: 'text' },
-        { name: 'ad_vinculo', label: '¿Están casados o en unión convivencial?', type: 'select', options: ['Casados', 'Unión convivencial', 'Ninguna'] },
-        { name: 'ad_otro', label: '¿El otro progenitor biológico está presente?', type: 'select', options: ['Sí', 'No', 'Falleció', 'No figura'] }
-      ]
-    },
-    sucesion: {
-      titulo: 'Sobre la sucesión',
-      campos: [
-        { name: 'suc_fallecido', label: '¿Quién falleció? (vínculo con vos)', type: 'text' },
-        { name: 'suc_herederos', label: '¿Cuántos herederos hay?', type: 'text' },
-        { name: 'suc_bienes', label: '¿Qué bienes hay?', type: 'select', options: ['Inmueble', 'Auto', 'Cuentas bancarias', 'Varios', 'No sé'] }
+        { name: 'prev_tema', label: '¿Qué necesitás?', type: 'select', options: ['Jubilación', 'Pensión', 'Reajuste de haberes', 'Otro'] },
+        { name: 'prev_aportes', label: '¿Tenés los años de aportes?', type: 'select', options: ['Sí', 'No', 'No sé'] }
       ]
     }
   };
@@ -204,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `*Localidad:* ${d.get('localidad')}`,
       `*Tema:* ${temaTxt}`
     ];
+    if (d.get('modalidad')) lines.push(`*Modalidad:* ${d.get('modalidad')}`);
     extra.querySelectorAll('input, select').forEach((el) => {
       if (el.value.trim()) lines.push(`*${el.dataset.label}* ${el.value.trim()}`);
     });
