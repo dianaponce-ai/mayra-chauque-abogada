@@ -28,13 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Header al hacer scroll */
   const header = document.querySelector('.header');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  if (header && !document.body.classList.contains('thanks-page')) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   /* Menú mobile */
   const toggle = document.getElementById('navToggle');
   const nav = document.getElementById('nav');
+  if (toggle && nav) {
   const closeNav = () => {
     document.body.classList.remove('nav-open');
     toggle.setAttribute('aria-expanded', 'false');
@@ -45,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && closeNav());
+  }
 
   /* Animaciones de entrada */
   const io = 'IntersectionObserver' in window
@@ -63,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Formulario ---------- */
   const form = document.getElementById('form');
+  if (!form) return;
   const tema = document.getElementById('tema');
   const extra = document.getElementById('extra');
   const errorBox = document.getElementById('formError');
@@ -194,6 +199,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const msg = (d.get('mensaje') || '').trim();
     if (msg) lines.push('', `*Detalle:* ${msg}`);
 
-    window.open(waLink(lines.join('\n')), '_blank', 'noopener');
+    const url = waLink(lines.join('\n'));
+    try { sessionStorage.setItem('mc_wa_url', url); } catch (err) {}
+    // Abre WhatsApp en otra pestaña y lleva esta a la página de gracias
+    window.open(url, '_blank', 'noopener');
+    window.location.href = 'gracias.html';
   });
 });
