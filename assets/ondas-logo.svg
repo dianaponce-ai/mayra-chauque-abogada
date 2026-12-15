@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Ondas del fondo del logo: láminas curvas superpuestas con borde de luz -->
+  <defs>
+    <linearGradient id="la" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9cc6dc" stop-opacity=".16"/>
+      <stop offset=".6" stop-color="#9cc6dc" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#9cc6dc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lb" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#9cc6dc" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#9cc6dc" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#9cc6dc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <!-- Esquina superior izquierda -->
+  <path d="M0 0H760C560 70 430 150 330 300S150 560 0 640Z" fill="url(#sh)" filter="url(#blur)" transform="translate(18 18)"/>
+  <path d="M0 0H760C560 70 430 150 330 300S150 560 0 640Z" fill="url(#la)"/>
+  <path d="M760 0C560 70 430 150 330 300S150 560 0 640" fill="none" stroke="#b9dcee" stroke-opacity=".38" stroke-width="1.6"/>
+  <path d="M0 0H520C380 60 300 130 230 230S110 400 0 450Z" fill="url(#la)"/>
+  <path d="M520 0C380 60 300 130 230 230S110 400 0 450" fill="none" stroke="#b9dcee" stroke-opacity=".28" stroke-width="1.2"/>
+  <path d="M0 0H300C220 40 170 90 125 150S55 250 0 280Z" fill="url(#la)"/>
+
+  <!-- Gran curva en S a la derecha -->
+  <path d="M1600 120C1470 260 1440 420 1480 560S1500 860 1330 1000H1600Z" fill="url(#lb)"/>
+  <path d="M1600 120C1470 260 1440 420 1480 560S1500 860 1330 1000" fill="none" stroke="#b9dcee" stroke-opacity=".3" stroke-width="1.4"/>
+
+  <!-- Esquina inferior derecha -->
+  <path d="M1600 380C1500 560 1360 700 1180 800S900 940 820 1000H1600Z" fill="url(#sh)" filter="url(#blur)" transform="translate(-18 -18)"/>
+  <path d="M1600 380C1500 560 1360 700 1180 800S900 940 820 1000H1600Z" fill="url(#lb)"/>
+  <path d="M1600 380C1500 560 1360 700 1180 800S900 940 820 1000" fill="none" stroke="#b9dcee" stroke-opacity=".42" stroke-width="1.6"/>
+  <path d="M1600 620C1520 730 1430 810 1320 870S1150 960 1100 1000H1600Z" fill="url(#lb)"/>
+  <path d="M1600 620C1520 730 1430 810 1320 870S1150 960 1100 1000" fill="none" stroke="#b9dcee" stroke-opacity=".3" stroke-width="1.2"/>
+</svg>

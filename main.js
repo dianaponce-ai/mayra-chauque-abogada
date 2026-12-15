@@ -7,7 +7,7 @@
    Argentina celular: 549 + código de área sin 0 + número sin 15
    Ej: 11 2345-6789  →  5491123456789                        */
 const CONFIG = {
-  whatsapp: '5491100000000',
+  whatsapp: '5491158794027',
   saludo: 'Hola Dra. Mayra, quiero hacer una consulta.'
 };
 
