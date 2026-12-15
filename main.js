@@ -84,20 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: 'suc_acuerdo', label: '¿Hay acuerdo entre los herederos?', type: 'select', options: ['Sí', 'No', 'En parte', 'Soy único/a heredero/a'] }
       ]
     },
-    civil: {
-      titulo: 'Sobre el inmueble o el conflicto',
-      campos: [
-        { name: 'civ_tipo', label: '¿De qué se trata?', type: 'select', options: ['Conflicto sobre un inmueble', 'Condominio / copropiedad', 'Alquiler', 'Contrato', 'Deuda o reclamo de dinero', 'Otro'] },
-        { name: 'civ_ubicacion', label: '¿Dónde está el inmueble (si aplica)?', type: 'select', options: ['CABA', 'Provincia de Buenos Aires', 'Otra provincia', 'No aplica'] },
-        { name: 'civ_docs', label: '¿Tenés documentación (escritura, contrato)?', type: 'select', options: ['Sí', 'No', 'Parcial'] }
-      ]
-    },
     laboral: {
-      titulo: 'Sobre tu situación laboral',
+      titulo: 'Sobre el reclamo a la ART',
       campos: [
-        { name: 'lab_situacion', label: '¿Qué pasó?', type: 'select', options: ['Me despidieron', 'Accidente de trabajo / ART', 'Enfermedad laboral', 'Trabajo no registrado', 'Me deben sueldos o diferencias', 'Otro'] },
-        { name: 'lab_antiguedad', label: '¿Cuánto tiempo trabajaste ahí?', type: 'text' },
-        { name: 'lab_registrado', label: '¿Estabas registrado/a?', type: 'select', options: ['Sí', 'No', 'Parcialmente'] }
+        { name: 'lab_situacion', label: '¿Qué pasó?', type: 'select', options: ['Accidente en el trabajo', 'Accidente yendo o volviendo del trabajo (in itinere)', 'Enfermedad profesional', 'Me dieron el alta y sigo mal', 'No estoy de acuerdo con la incapacidad', 'Otro'] },
+        { name: 'lab_fecha', label: '¿Cuándo ocurrió?', type: 'text' },
+        { name: 'lab_art', label: '¿La ART te atendió?', type: 'select', options: ['Sí', 'No', 'No hice la denuncia'] }
       ]
     },
     divorcio: {
@@ -109,14 +101,22 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     familia: {
-      titulo: 'Sobre el tema de familia',
+      titulo: 'Sobre la cuota alimentaria',
       campos: [
-        { name: 'fam_tema', label: '¿Qué necesitás?', type: 'select', options: ['Fijar o aumentar cuota alimentaria', 'Reclamar cuotas atrasadas', 'Régimen de comunicación', 'Cuidado personal de hijos', 'Unión convivencial', 'Otro'] },
+        { name: 'fam_tema', label: '¿Qué necesitás?', type: 'select', options: ['Fijar una cuota alimentaria', 'Aumentar la cuota', 'Reclamar cuotas atrasadas', 'La otra parte no cumple', 'Otro'] },
         { name: 'fam_hijos', label: '¿Cuántos hijos y de qué edades?', type: 'text' }
       ]
     },
+    salud: {
+      titulo: 'Sobre el reclamo de salud',
+      campos: [
+        { name: 'sal_entidad', label: '¿Contra quién es el reclamo?', type: 'select', options: ['Obra social', 'Prepaga', 'No sé'] },
+        { name: 'sal_tema', label: '¿Qué te negaron?', type: 'select', options: ['Tratamiento o cirugía', 'Medicamento', 'Prestación por discapacidad', 'Aumento indebido de la cuota', 'Otro'] },
+        { name: 'sal_urgencia', label: '¿Es urgente?', type: 'select', options: ['Sí', 'No'] }
+      ]
+    },
     previsional: {
-      titulo: 'Sobre el trámite previsional',
+      titulo: 'Sobre la jubilación o pensión',
       campos: [
         { name: 'prev_tema', label: '¿Qué necesitás?', type: 'select', options: ['Jubilación', 'Pensión', 'Reajuste de haberes', 'Otro'] },
         { name: 'prev_aportes', label: '¿Tenés los años de aportes?', type: 'select', options: ['Sí', 'No', 'No sé'] }

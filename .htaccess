@@ -4,6 +4,12 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://mayrachauqueabogada.online%{REQUEST_URI} [L,R=301]
 
+# Páginas de servicios renombradas
+RewriteRule ^servicios/laboral-art\.html$ /servicios/reclamos-art.html [L,R=301]
+RewriteRule ^servicios/familia\.html$ /servicios/alimentos.html [L,R=301]
+RewriteRule ^servicios/previsional\.html$ /servicios/jubilaciones-y-pensiones.html [L,R=301]
+RewriteRule ^servicios/derecho-civil\.html$ /servicios/sucesiones.html [L,R=301]
+
 # Bloquear acceso a archivos internos
 RedirectMatch 404 /\.git
 
