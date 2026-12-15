@@ -12,6 +12,11 @@ main.js         Menú, animaciones y formulario → WhatsApp
 assets/         Logo, monograma, favicons, imagen para redes
 ```
 
+## Marca
+- **Logo:** `assets/logo-msc.png` (completo, en círculo con borde champán) y `assets/monograma-msc*.png` (header, insignia y favicons).
+- **Paleta:** azul petróleo profundo `#0f2c35`, dorado champán satinado `#cdb389` y marfil cálido `#f8f3e9` (variables en `:root` de `styles.css`).
+- **Textura:** grano de papel (`textura-grano-*.png`) y ondas/estrías de columna (`textura-ondas.svg`).
+
 ## Configurar
 - **WhatsApp:** editar `CONFIG.whatsapp` al inicio de `main.js` (formato `549` + área + número).
 - **Email:** buscar `contacto@mayrachauqueabogada.online` en `index.html`.
