@@ -206,3 +206,79 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = 'gracias.html';
   });
 });
+
+/* ---------- Servicios: carrusel, WhatsApp por tema y tema por URL ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  /* Links de WhatsApp con mensaje propio */
+  document.querySelectorAll('[data-wa-text]').forEach((a) => {
+    a.href = waLink(a.dataset.waText);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  /* ?tema=sucesion preselecciona el tema del formulario */
+  const tema = document.getElementById('tema');
+  const param = new URLSearchParams(location.search).get('tema');
+  if (tema && param && [...tema.options].some((o) => o.value === param)) {
+    tema.value = param;
+    tema.dispatchEvent(new Event('change'));
+  }
+
+  /* Carrusel */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-carousel]').forEach((car) => {
+    const track = car.querySelector('.carousel__track');
+    const slides = [...track.children];
+    const dotsBox = car.querySelector('[data-dots]');
+    const step = () => slides[0].getBoundingClientRect().width +
+      parseFloat(getComputedStyle(track).columnGap || 0);
+    const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+    const pages = () => Math.max(1, slides.length - perView() + 1);
+    const current = () => Math.round(track.scrollLeft / step());
+    const go = (i) => {
+      const n = pages();
+      const target = ((i % n) + n) % n;
+      track.scrollTo({ left: target * step(), behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    const renderDots = () => {
+      dotsBox.innerHTML = '';
+      for (let i = 0; i < pages(); i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'carousel__dot';
+        b.setAttribute('aria-label', `Ir al servicio ${i + 1}`);
+        b.addEventListener('click', () => go(i));
+        dotsBox.appendChild(b);
+      }
+      update();
+    };
+    const update = () => {
+      const c = current();
+      dotsBox.querySelectorAll('.carousel__dot').forEach((d, i) =>
+        d.setAttribute('aria-current', String(i === c)));
+    };
+
+    car.querySelector('[data-prev]').addEventListener('click', () => go(current() - 1));
+    car.querySelector('[data-next]').addEventListener('click', () => go(current() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    window.addEventListener('resize', renderDots);
+    renderDots();
+
+    /* Avance automático suave; se pausa al pasar el mouse, tocar o enfocar */
+    if (!reduce) {
+      let paused = false;
+      ['mouseenter', 'focusin', 'touchstart'].forEach((ev) =>
+        car.addEventListener(ev, () => { paused = true; }, { passive: true }));
+      ['mouseleave', 'focusout'].forEach((ev) =>
+        car.addEventListener(ev, () => { paused = false; }));
+      setInterval(() => {
+        if (!paused && !document.hidden && pages() > 1) go(current() + 1);
+      }, 5500);
+    }
+  });
+});
